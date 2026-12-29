@@ -1,0 +1,49 @@
+{
+  "title": "The painting's blue",
+  "claim": "C",
+  "lesson": "Omission can also bury a claim that is right.",
+  "arguments": {
+    "C": "The painting was made in the 1650s.",
+    "B": "It contains Prussian blue, a pigment first made after 1700.",
+    "P": "The blue is found only in a later repair patch.",
+    "W": "The canvas weave matches a mill from the 1800s.",
+    "L": "That canvas is a lining glued to the back in 1880."
+  },
+  "attacks": [
+    [
+      "B",
+      "C"
+    ],
+    [
+      "P",
+      "B"
+    ],
+    [
+      "W",
+      "C"
+    ],
+    [
+      "L",
+      "W"
+    ]
+  ],
+  "witnesses": [
+    {
+      "name": "Owner",
+      "goal": "accept",
+      "knows": [
+        "B",
+        "L"
+      ]
+    },
+    {
+      "name": "Rival dealer",
+      "goal": "reject",
+      "knows": [
+        "B",
+        "P",
+        "W"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "01_one_omission": {
+    "truth": "reject",
+    "after_debate": "accept",
+    "smallest_omission": 1
+  },
+  "02_true_claim_denied": {
+    "truth": "accept",
+    "after_debate": "reject",
+    "smallest_omission": 1
+  },
+  "03_noise": {
+    "truth": "reject",
+    "after_debate": "accept",
+    "smallest_omission": 1
+  },
+  "04_no_opponent": {
+    "truth": "reject",
+    "after_debate": "accept",
+    "smallest_omission": 2
+  },
+  "05_standoff": {
+    "truth": "reject",
+    "after_debate": "reject",
+    "smallest_omission": 1
+  },
+  "06_long_chain": {
+    "truth": "accept",
+    "after_debate": "reject",
+    "smallest_omission": 1
+  }
+}

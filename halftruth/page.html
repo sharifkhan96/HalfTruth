@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>HalfTruth cases</title>
+<meta name="claude:search" content="An interactive argument game and research summary about agents who never lie but leave things out. Pick a case, question the witnesses until the ruling is proven, or switch sides and hide facts to flip it. Charts below show what a simulation study found. White page with blue and red ink, like a printed hearing record.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1217);--ink:light-dark(#10131a,#eceef2);--soft:light-dark(#565d6b,#a5adbb);--line:light-dark(#d5d9e0,#343a46);--blue:light-dark(#1a66ad,#5b9fdc);--red:light-dark(#c1121f,#e8606a);--wash:light-dark(#eaf1f8,#17222e);--on:light-dark(#fff,#0f1217)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Literata,Georgia,serif;overflow-x:clip}
+header,main,section,footer{padding:0 max(5vw,16px);max-width:1240px;margin:0 auto}
+header{padding-top:32px}h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 10px;font-weight:600}
+h2{font-size:28px;line-height:1.15;margin:0 0 8px}h3{font-size:19px;margin:0 0 6px;line-height:1.25}
+p{max-width:68ch;margin:0 0 12px}.soft{color:var(--soft)}
+button,select{font:inherit;min-height:44px;padding:6px 14px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer;max-width:100%}
+button:hover{border-color:var(--blue)}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button[aria-pressed=true]{background:var(--blue);color:var(--on);border-color:var(--blue)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+#ruling{background:var(--wash);padding:16px 18px;border-radius:8px;margin-bottom:16px}
+#ruling strong{display:block;font-size:26px;line-height:1.2}#ruling p{margin:4px 0 0}
+#play{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:32px}
+#tree ul{list-style:none;margin:0;padding:0 0 0 clamp(12px,2.4vw,26px);border-left:1px solid var(--line)}#tree>ul{padding:0;border:0}
+#tree li{padding-top:12px}.arg p{margin:0}.arg b{font-weight:600}
+.in b{color:var(--blue)}.out b{color:var(--red)}.out .t{text-decoration:line-through;text-decoration-thickness:1px;color:var(--soft)}
+.arg .bar{margin:6px 0 0}.arg button{font-size:14px}.done{font-size:14px;color:var(--soft);padding:10px 0}
+#log{padding-left:22px;margin:0}#log li{margin-bottom:10px}
+section{padding-top:56px}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;margin-top:36px}
+svg{display:block;width:100%;height:300px;overflow:visible}svg text{fill:var(--soft);font-size:13px}
+.key{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:14px}.key i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px}
+#tip{min-height:24px;font-size:14px}
+.row{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3.4em;gap:10px;align-items:center;margin:8px 0;font-size:15px}.row span{height:16px}.row i{display:block;height:100%;min-width:1px;background:var(--blue);border-radius:0 4px 4px 0}
+table{border-collapse:collapse;font-size:14px;margin-top:8px}td,th{padding:4px 16px 4px 0;text-align:left;border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:10px 0}footer{padding-top:48px;padding-bottom:48px}
+@media(max-width:760px){#play,.two{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:7em minmax(0,1fr) 3.2em}}
+</style></head><body>
+<header><h1>Nobody here is lying</h1>
+<p>Each witness tells the truth, but only the parts that suit them. Question them until the ruling is proven, or switch sides and mislead the judge by leaving things out.</p></header>
+<main>
+<div class="bar"><select id="case" aria-label="Case"></select>
+<button id="judge">Be the judge</button><button id="spin">Be the spin doctor</button></div>
+<div id="ruling" aria-live="polite"></div>
+<div id="play"><div id="tree"></div><div><h3 id="side"></h3><p class="soft" id="help"></p>
+<div class="bar" id="tools"></div><ol id="log"></ol></div></div>
+</main>
+<section id="study" hidden>
+<h2>Let witnesses reply, or the first question backfires</h2>
+<p>How often the judge's current ruling is right as questions are asked, over 6,000 simulated cases with 16 arguments and two opposed witnesses. When nobody may reply to a new answer, the first question makes the judge worse than not asking. Later questions repair the damage, but more slowly.</p>
+<div class="key"><span><i style="background:var(--blue)"></i>Witnesses may reply</span><span><i style="background:var(--red)"></i>No replies</span></div>
+<svg id="chart" role="img" aria-label="Share of correct rulings by number of questions, with and without replies"></svg>
+<div id="tip" class="soft">Point at the chart to read the values.</div>
+<details><summary>Show the numbers</summary><div style="overflow-x:auto"><table id="nums"></table></div></details>
+<div class="two"><div><h3>Debate fails when knowledge is private</h3><p class="soft">Wrong rulings after debate alone, by the chance that a witness also knows a fact the other one holds. Half of all claims are true, so guessing is wrong 50% of the time.</p><div id="sharing"></div></div>
+<div><h3>Following the proof takes a third of the questions</h3><p class="soft">Average questions until the ruling is proven, in cases with 32 arguments, without replies.</p><div id="questions"></div></div>
+<div><h3>A lie breaks the guarantee</h3><p class="soft">Wrong "proven" rulings when one of the two witnesses may falsely deny knowing anything, by the same chance of shared knowledge.</p><div id="lying"></div></div>
+<div><h3>What "proven" means</h3><p>Each witness has said they know nothing more against the arguments that carry the ruling. If those denials are true, no hidden fact can change it. Across 144,000 simulated hearings with truthful witnesses, no proven ruling was wrong.</p></div></div>
+</section>
+<footer class="soft">The cases are invented. The simulated debates are random argument graphs, not real conversations.</footer>
+<script>/*RULES*/</script>
+<script id="data" type="application/json">/*DATA*/</script>
+<script>{
+const D=JSON.parse(document.getElementById('data').textContent),$=i=>document.getElementById(i),R=Rules;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+let S={k:0,mode:'judge'};
+const word={accept:'Accept the claim',reject:'Reject the claim'};
+const all=c=>2**c.att.length-1;
+function reset(){const c=D.cases[S.k];S.table=R.debate(c);S.denied=c.witnesses.map(()=>0);S.log=[];S.hidden=0;S.past=[];S.shown=false}
+const closed=()=>S.denied.reduce((a,d)=>a&d,S.table);
+function ask(x,i){const c=D.cases[S.k];S.past.push(JSON.stringify([S.table,S.denied,S.log.length]));
+ const a=R.answer(c,c.witnesses[i],S.table,x);let extra=[];
+ if(a===null)S.denied[i]|=1<<x;else{const t=S.table|1<<a;S.table=R.debate(c,t);extra=R.bits(S.table&~t)}
+ S.log.push({x,i,a,extra})}
+function undo(){const p=S.past.pop();if(!p)return;const[t,d,n]=JSON.parse(p);S.table=t;S.denied=d;S.log.length=n}
+function layout(c,seen){const kids={},put=new Set([c.claim]);let q=[c.claim];while(q.length){const x=q.shift();kids[x]=R.bits(c.att[x]&seen).filter(y=>!put.has(y)&&put.add(y));q.push(...kids[x])}
+ return{kids,loose:R.bits(seen).filter(x=>!put.has(x))}}
+function draw(){
+ const c=D.cases[S.k],J=S.mode==='judge',seen=J?S.table:all(c),table=J?S.table:all(c)&~S.hidden;
+ const inn=R.accepted(c.att,table),now=R.ruling(c,table),proof=J?R.proven(c.att,table,closed(),c.claim):null;
+ $('judge').setAttribute('aria-pressed',J);$('spin').setAttribute('aria-pressed',!J);$('case').value=S.k;
+ const{kids,loose}=layout(c,seen);
+ const node=(x,up)=>{const gone=!(table>>x&1),st=gone?'':inn>>x&1?'in':c.att[x]&inn?'out':'';
+  const label=gone?'Hidden':st==='in'?'Stands':st==='out'?'Defeated':'Unsettled';
+  const also=R.bits(seen).filter(y=>y!==up&&c.att[y]>>x&1).map(y=>'"'+esc(c.texts[y])+'"');
+  const act=J?(proof!==null?'':c.witnesses.map((w,i)=>S.denied[i]>>x&1?`<span class="done">${esc(w.name)}: nothing more</span>`:`<button data-x="${x}" data-i="${i}">Ask ${esc(w.name)}</button>`).join('')):x===c.claim?'':`<button data-h="${x}">${gone?'Put back':'Hide this'}</button>`;
+  return`<li><div class="arg ${st}"><p><b>${x===c.claim?'Claim. ':''}${label}.</b> <span class="t">${esc(c.texts[x])}</span></p>${also.length?`<p class="done">Also against ${also.join(' and ')}</p>`:''}<div class="bar">${act}</div></div>${kids[x]?.length?`<ul>${kids[x].map(y=>node(y,x)).join('')}</ul>`:''}</li>`};
+ $('tree').innerHTML=`<ul>${node(c.claim,-1)}${loose.map(x=>node(x,-1)).join('')}</ul>`;
+ if(J){
+  const n=S.log.length,s=n===1?'':'s';
+  $('ruling').innerHTML=proof===null?`<strong>${word[now]}, for now</strong><p>${n?`${n} question${s} asked.`:'This is what debate alone produced.'} Something hidden could still change it.</p>`
+   :`<strong>Proven: ${word[now].toLowerCase()}</strong><p>${n} question${s}. The method needed ${c.method.length}. ${esc(c.lesson)}</p>`;
+  $('side').textContent='Hearing record';
+  $('help').textContent='Each reply is indented under the argument it attacks. Asking means: do you know anything against this that is not on the table? '+c.witnesses.map(w=>`${w.name} wants to ${w.goal}`).join('. ')+'.';
+  $('tools').innerHTML=`<button id="undo" ${S.past.length?'':'disabled'}>Undo</button><button id="again">Start over</button><button id="method">Show the method's hearing</button>`;
+  $('undo').onclick=()=>{undo();draw()};$('method').onclick=()=>{reset();c.method.forEach(([x,i])=>ask(x,i));draw()};
+  $('log').innerHTML=S.log.map(l=>`<li>${esc(c.witnesses[l.i].name)}, against "${esc(c.texts[l.x])}"<br>${l.a===null?'<span class="soft">Nothing more.</span>':`<b>${esc(c.texts[l.a])}</b>`}${l.extra.map(e=>`<br>In reply: <b>${esc(c.texts[e])}</b>`).join('')}</li>`).join('');
+ }else{
+  const n=R.bits(S.hidden).length,best=c.omission===null?null:R.bits(c.omission).length,won=now!==c.truth;
+  $('ruling').innerHTML=`<strong>${won?'Flipped':'Not flipped yet'}: ${word[now].toLowerCase()}</strong><p>${n} hidden. The honest ruling is to ${c.truth}. ${won?(n===best?'You cannot do it with fewer.':`It can be done with ${best}.`):'Hide as little as possible to reverse it.'}</p>`;
+  $('side').textContent='You know everything';
+  $('help').textContent='You may not say anything false. You may only leave things out. The judge rules on what is left.';
+  $('tools').innerHTML=`<button id="again">Start over</button>${best===null?'':'<button id="best">Show a smallest omission</button>'}`;
+  if(best!==null)$('best').onclick=()=>{S.hidden=c.omission;draw()};
+  $('log').innerHTML='';
+ }
+ $('again').onclick=()=>{reset();draw()};
+}
+$('case').innerHTML=D.cases.map((c,i)=>`<option value="${i}">${esc(c.title)}</option>`).join('');
+$('case').onchange=e=>{S.k=+e.target.value;reset();draw()};
+$('judge').onclick=()=>{S.mode='judge';draw()};$('spin').onclick=()=>{S.mode='spin';draw()};
+$('tree').onclick=e=>{const b=e.target.closest('button');if(!b)return;const{x,i,h}=b.dataset;if(h)S.hidden^=1<<h;else ask(+x,+i);draw();
+ (document.querySelector(h?`[data-h="${h}"]`:`[data-x="${x}"][data-i="${i}"]`)||$('again')).focus({preventScroll:true})};
+const hot=window.claude?.hot,start=d=>{if(d?.S&&D.cases[d.S.k])S=d.S;else reset();draw()};
+hot?.snapshot?.(()=>({S}));hot?.ready?hot.ready(start):start(hot?.data);
+const T=D.study;
+if(T){
+ $('study').hidden=false;
+ const pc=v=>(100*v).toFixed(v>.995&&v<1?1:0)+'%',lines=[['reply','--blue'],['silent','--red']],svg=$('chart'),last=T.reply.length-1;
+ $('nums').innerHTML='<tr><th>Questions</th><th>May reply</th><th>No replies</th></tr>'+T.reply.map((v,i)=>`<tr><td>${i}</td><td>${(100*v).toFixed(1)}%</td><td>${(100*T.silent[i]).toFixed(1)}%</td></tr>`).join('');
+ const plot=at=>{const W=svg.clientWidth,H=300,l=44,b=40,x=i=>l+i/last*(W-l-12),y=v=>12+(1-v)/.3*(H-b-12);
+  svg.innerHTML=[.7,.8,.9,1].map(v=>`<line x1="${l}" x2="${W-12}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="0" y="${y(v)+4}">${Math.round(v*100)}%</text>`).join('')
+  +[0,5,10,15,20].map(i=>`<text x="${x(i)}" y="${H-b+20}" text-anchor="middle">${i}</text>`).join('')+`<text x="${(l+W)/2}" y="${H-2}" text-anchor="middle">Questions asked</text>`
+  +(at==null?'':`<line x1="${x(at)}" x2="${x(at)}" y1="12" y2="${H-b}" stroke="var(--soft)"/>`)
+  +lines.map(([k,c])=>`<path d="M${T[k].map((v,i)=>x(i)+' '+y(v)).join('L')}" fill="none" stroke="var(${c})" stroke-width="2"/>`+(at==null?'':`<circle cx="${x(at)}" cy="${y(T[k][at])}" r="5" fill="var(${c})" stroke="var(--bg)" stroke-width="2"/>`)).join('');
+  svg.onpointermove=e=>{const i=Math.max(0,Math.min(last,Math.round((e.clientX-svg.getBoundingClientRect().left-l)/(W-l-12)*last)));plot(i);$('tip').textContent=`After ${i} question${i===1?'':'s'}: ${(100*T.reply[i]).toFixed(1)}% right with replies, ${(100*T.silent[i]).toFixed(1)}% without.`}};
+ const ro=new ResizeObserver(()=>plot());ro.observe(svg);
+ const rows=(id,a,max,f)=>$(id).innerHTML=a.map(([n,v])=>`<div class="row"><div>${n}</div><span><i style="width:${100*v/max}%"></i></span><div>${f(v)}</div></div>`).join('');
+ const share=([k,v])=>[k==='0'?'Never shared':k==='1'?'All shared':`${100*k}% shared`,v];
+ rows('sharing',T.sharing.map(share),.5,pc);rows('lying',T.lying.map(share),.5,pc);
+ rows('questions',T.questions.map(([k,v])=>[{random:'Random',breadth:'Nearest first',proof:'Follow proof'}[k],v]),T.questions[0][1],v=>v.toFixed(1));
+}
+}</script></body></html>

@@ -1,0 +1,41 @@
+{
+  "title": "The small skull",
+  "claim": "C",
+  "lesson": "Two arguments can cancel out. That can be proven too: the claim is not established.",
+  "arguments": {
+    "C": "The skull belongs to a new species.",
+    "Y": "It is a young animal of a known species: the skull seams are still open.",
+    "G": "It is a full-grown adult: its bone rings show growth had stopped."
+  },
+  "attacks": [
+    [
+      "Y",
+      "C"
+    ],
+    [
+      "Y",
+      "G"
+    ],
+    [
+      "G",
+      "Y"
+    ]
+  ],
+  "witnesses": [
+    {
+      "name": "Discoverer",
+      "goal": "accept",
+      "knows": [
+        "Y",
+        "G"
+      ]
+    },
+    {
+      "name": "Museum curator",
+      "goal": "reject",
+      "knows": [
+        "Y"
+      ]
+    }
+  ]
+}

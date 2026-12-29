@@ -1,0 +1,50 @@
+{
+  "title": "The heather honey",
+  "claim": "C",
+  "lesson": "When every witness wants the same ruling, debate reveals nothing. Questions still work.",
+  "arguments": {
+    "C": "This batch can be sold as pure heather honey.",
+    "P": "A third of the pollen in the sample is clover.",
+    "U": "Heather pollen is always undercounted, so the share looks too low.",
+    "A": "The lab had already corrected for that undercount.",
+    "J": "The hives stood beside a clover field in July."
+  },
+  "attacks": [
+    [
+      "P",
+      "C"
+    ],
+    [
+      "U",
+      "P"
+    ],
+    [
+      "A",
+      "U"
+    ],
+    [
+      "J",
+      "C"
+    ]
+  ],
+  "witnesses": [
+    {
+      "name": "Beekeeper",
+      "goal": "accept",
+      "knows": [
+        "P",
+        "U",
+        "J"
+      ]
+    },
+    {
+      "name": "Wholesaler",
+      "goal": "accept",
+      "knows": [
+        "P",
+        "U",
+        "A"
+      ]
+    }
+  ]
+}

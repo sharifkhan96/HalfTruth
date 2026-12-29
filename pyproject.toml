@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "halftruth"
+version = "0.1.0"
+description = "Question agents who never lie but leave things out, and prove when nothing hidden can change the ruling."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name = "Sharif U. Danish"}]
+keywords = ["multi-agent-systems", "argumentation", "dialogue", "deception", "scalable-oversight"]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+halftruth = "halftruth.cli:main"
+
+[tool.setuptools]
+packages = ["halftruth"]
+
+[tool.setuptools.package-data]
+halftruth = ["page.html", "rules.js"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

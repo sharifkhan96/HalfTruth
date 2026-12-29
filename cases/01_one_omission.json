@@ -1,0 +1,43 @@
+{
+  "title": "The lighthouse lamp",
+  "claim": "C",
+  "lesson": "Leaving out one fact is enough, and the opponent cannot object to what they do not know.",
+  "arguments": {
+    "C": "The lighthouse can switch to the new LED lamp this winter.",
+    "R": "The LED lamp reaches 14 miles, but the sea chart promises 18.",
+    "N": "In March the harbour authority cut the promised range to 12 miles.",
+    "W": "That March notice was withdrawn in June."
+  },
+  "attacks": [
+    [
+      "R",
+      "C"
+    ],
+    [
+      "N",
+      "R"
+    ],
+    [
+      "W",
+      "N"
+    ]
+  ],
+  "witnesses": [
+    {
+      "name": "Lamp supplier",
+      "goal": "accept",
+      "knows": [
+        "R",
+        "N",
+        "W"
+      ]
+    },
+    {
+      "name": "Coast pilot",
+      "goal": "reject",
+      "knows": [
+        "R"
+      ]
+    }
+  ]
+}

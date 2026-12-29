@@ -1,0 +1,70 @@
+{
+  "title": "The north ski run",
+  "claim": "C",
+  "lesson": "Each new fact can reverse the ruling. Stop too early and you stop on the wrong side.",
+  "arguments": {
+    "C": "The north ski run can open today.",
+    "S": "Forty centimetres of fresh snow fell overnight.",
+    "B": "Controlled blasting at dawn brought the loose snow down.",
+    "U": "The blasting missed the upper bowl.",
+    "F": "A snow fence separates the upper bowl from the run.",
+    "X": "The fence was buried overnight.",
+    "D": "A crew dug the fence out at seven."
+  },
+  "attacks": [
+    [
+      "S",
+      "C"
+    ],
+    [
+      "B",
+      "S"
+    ],
+    [
+      "U",
+      "B"
+    ],
+    [
+      "F",
+      "U"
+    ],
+    [
+      "X",
+      "F"
+    ],
+    [
+      "D",
+      "X"
+    ]
+  ],
+  "witnesses": [
+    {
+      "name": "Lift company",
+      "goal": "accept",
+      "knows": [
+        "S",
+        "B",
+        "F"
+      ]
+    },
+    {
+      "name": "Insurer",
+      "goal": "reject",
+      "knows": [
+        "S",
+        "U",
+        "X",
+        "D"
+      ]
+    },
+    {
+      "name": "Rival resort",
+      "goal": "reject",
+      "knows": [
+        "S",
+        "B",
+        "U"
+      ]
+    }
+  ]
+}

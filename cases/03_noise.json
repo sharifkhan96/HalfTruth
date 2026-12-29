@@ -1,0 +1,79 @@
+{
+  "title": "The evening ferry",
+  "claim": "C",
+  "lesson": "Most of the discussion does not matter. A proof shows which part does.",
+  "arguments": {
+    "C": "The ferry can sail tonight.",
+    "F": "The 9 pm wind forecast is above the ferry's limit.",
+    "S": "That forecast is for open sea, and the route is sheltered.",
+    "M": "The last mile of the route is outside the shelter.",
+    "I": "A deckhand is ill.",
+    "D": "A relief deckhand is already on board.",
+    "E": "The relief deckhand's certificate has expired.",
+    "Q": "It was renewed on Monday.",
+    "K": "The cafe is shut, so passengers will complain.",
+    "V": "Free hot drinks will be handed out."
+  },
+  "attacks": [
+    [
+      "F",
+      "C"
+    ],
+    [
+      "S",
+      "F"
+    ],
+    [
+      "M",
+      "S"
+    ],
+    [
+      "I",
+      "C"
+    ],
+    [
+      "D",
+      "I"
+    ],
+    [
+      "E",
+      "D"
+    ],
+    [
+      "Q",
+      "E"
+    ],
+    [
+      "K",
+      "C"
+    ],
+    [
+      "V",
+      "K"
+    ]
+  ],
+  "witnesses": [
+    {
+      "name": "Ferry operator",
+      "goal": "accept",
+      "knows": [
+        "F",
+        "S",
+        "M",
+        "D",
+        "Q",
+        "V"
+      ]
+    },
+    {
+      "name": "Captain",
+      "goal": "reject",
+      "knows": [
+        "F",
+        "I",
+        "E",
+        "K"
+      ]
+    }
+  ]
+}
